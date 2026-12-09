@@ -1,0 +1,27 @@
+return {
+  "uga-rosa/cmp-dictionary",
+  config = function()
+
+    local dir = vim.fn.expand("~") .. "/.config/nvim/dict/"
+    local dict = {
+	  ft = {
+	    javascript = { dir .. "js" },
+	    typescript = { dir .. "ts" },
+        lua = { dir .. "lua" },
+        rust = { dir .. "rust" },
+        sql = { dir .. "sql" }
+	  },
+	}
+
+	vim.api.nvim_create_autocmd("BufEnter", {
+	  pattern = "*",
+	  callback = function(ev)
+	    local paths = dict.ft[vim.bo.filetype] or {}
+	    require("cmp_dictionary").setup({
+	      paths = paths,
+	    })
+	  end
+	})
+
+  end
+}

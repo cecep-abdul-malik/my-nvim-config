@@ -1,0 +1,12 @@
+return {
+  "user/ayu-vim",
+  "user/badwolf",
+  "user/gruvbox",
+  "user/nightfox.nvim",
+  "user/oceanic-next",
+  "user/sonokai",
+  "user/spaceduck",
+  "user/vague.nvim",
+  "user/vim-one",
+  "user/tokyonight-vim",
+}

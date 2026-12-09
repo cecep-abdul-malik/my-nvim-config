@@ -1,0 +1,33 @@
+return {
+  "hrsh7th/nvim-cmp",
+  dependencies = {
+    "hrsh7th/cmp-buffer",
+    "uga-rosa/cmp-dictionary",
+    "hrsh7th/cmp-path",
+  },
+  config = function()
+    local cmp = require("cmp")
+    cmp.setup({
+      snippet = {
+        expand = function(args) end
+      },
+      mapping = cmp.mapping.preset.insert({
+        ['<CR>'] = cmp.mapping(function(fallback)
+          if cmp.visible() and cmp.get_active_entry() then
+            cmp.confirm({ select = false })
+          else
+            fallback()  -- newline biasa
+          end
+        end, { 'i', 's' }),
+      }),
+      sources = {
+        { name = "buffer" },
+        { name = "dictionary" },
+        { name = "path" },
+      },
+      experimental = {
+        mouse_support = true,
+      },
+    })
+  end
+}
