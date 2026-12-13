@@ -15,4 +15,4 @@ opt.listchars = {
 }
 
 opt.clipboard = 'unnamedplus'
-opt.shell = 'powershell'
+opt.shell = 'zsh'
