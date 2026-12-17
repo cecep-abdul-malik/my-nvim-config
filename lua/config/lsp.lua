@@ -1,3 +1,8 @@
+vim.lsp.config("*", {
+  capabilities = require("nvim-file-operations.config").default_capabilities(),
+})
+
+
 vim.lsp.config("gdscript", {
   cmd = vim.lsp.rpc.connect("127.0.0.1", 6005),
 })
@@ -29,8 +34,6 @@ local ft_to_server = {
   racket = "racket_langserver",
   gdscript = "gdscript",
 }
-
-
 
 vim.api.nvim_create_user_command("LspStart", function()
   local server = ft_to_server[vim.bo.filetype]
