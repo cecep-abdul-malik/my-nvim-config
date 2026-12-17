@@ -1,7 +1,7 @@
 return {
   {
     "antosha417/nvim-lsp-file-operations",
-    cmd = 'LFO', -- Uncomment this if you wish to lazy-load by using the `:LFO` user command
+    -- cmd = 'LFO', -- Uncomment this if you wish to lazy-load by using the `:LFO` user command
 
     -- Uncomment whichever supported plugin(s) you use
     dependencies = {
