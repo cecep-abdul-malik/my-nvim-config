@@ -4,6 +4,11 @@ vim.lsp.config("gdscript", {
 
 vim.lsp.enable("gopls")
 
+vim.lsp.config("powershell_es", {
+  bundle_path = vim.fn.stdpath("data") .. "/mason/packages/powershell-editor-services",
+})
+vim.lsp.enable("powershell_es")
+
 vim.lsp.config('lua_ls', {
   settings = {
     Lua = {
