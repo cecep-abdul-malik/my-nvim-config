@@ -4,11 +4,28 @@ vim.lsp.config("gdscript", {
 
 vim.lsp.enable("gopls")
 
+vim.lsp.config('lua_ls', {
+  settings = {
+    Lua = {
+      runtime = { version = 'LuaJIT' },
+      diagnostics = { globals = { 'vim' } },
+      workspace = {
+        checkThirdParty = false,
+        library = vim.api.nvim_get_runtime_file('', true),
+      },
+      telemetry = { enable = false },
+    },
+  },
+})
+vim.lsp.enable('lua_ls')
+
 
 local ft_to_server = {
   racket = "racket_langserver",
   gdscript = "gdscript",
 }
+
+
 
 vim.api.nvim_create_user_command("LspStart", function()
   local server = ft_to_server[vim.bo.filetype]
