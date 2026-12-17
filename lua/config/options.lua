@@ -15,4 +15,16 @@ opt.listchars = {
 }
 
 opt.clipboard = 'unnamedplus'
-opt.shell = 'powershell'
+
+if vim.fn.has("win32") == 1 then
+  opt.shell = "pwsh"
+  opt.shellcmdflag =
+    "-NoLogo -NoProfile -ExecutionPolicy RemoteSigned -Command "
+    .. "[Console]::InputEncoding=[Console]::OutputEncoding=[System.Text.UTF8Encoding]::new();"
+    .. "$PSStyle.OutputRendering='plaintext';"
+    .. "$ProgressPreference='SilentlyContinue';"
+  opt.shellredir = '2>&1 | %%{ "$_" } | Out-File %s; exit $LastExitCode'
+  opt.shellpipe  = '2>&1 | %%{ "$_" } | tee %s; exit $LastExitCode'
+  opt.shellquote = ""
+  opt.shellxquote = ""
+end
