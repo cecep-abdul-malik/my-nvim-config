@@ -1,4 +1,7 @@
 return {
   "numToStr/Comment.nvim",
-  config = true,
+  config = function()
+    local ft = require('Comment.ft')
+    ft({'dart'}, ft.get('c'))
+  end,
 }
