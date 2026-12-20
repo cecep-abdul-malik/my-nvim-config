@@ -30,6 +30,9 @@ vim.lsp.config('lua_ls', {
 vim.lsp.enable('lua_ls')
 
 
+vim.keymap.set('n', 'F', vim.lsp.buf.format)
+
+
 local ft_to_server = {
   racket = "racket_langserver",
   gdscript = "gdscript",
