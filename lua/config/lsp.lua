@@ -20,6 +20,7 @@ vim.lsp.config('lua_ls', {
     },
   },
 })
+vim.lsp.config('dartls', {})
 
 
 vim.keymap.set('n', 'F', vim.lsp.buf.format)
